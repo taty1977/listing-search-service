@@ -36,7 +36,8 @@ npm run build && npm start
 ### Git hooks
 
 `npm install` sets up Husky through the `prepare` script. Before each commit,
-the pre-commit hook runs `npm run lint` and `npm test`; a failure blocks the commit.
+the pre-commit hook runs `npm run lint`, `npm test`, and `npm run test:a11y`;
+a failure blocks the commit.
 
 ### Test organization
 
@@ -56,8 +57,9 @@ npm run test:e2e                # builds, starts on port 3100, tests, and stops 
 npm run test:e2e:dev            # repeats the suite against Next dev without opening a browser
 ```
 
-Port 3100 must be free. Browser tests are separate from the fast Husky pre-commit
-checks. GitHub Actions runs lint, typecheck, unit/component tests, a production build,
+Port 3100 must be free. The full browser smoke suite remains separate from the Husky
+pre-commit checks; the axe-core accessibility tests run as part of the pre-commit hook.
+GitHub Actions runs lint, typecheck, unit/component tests, a production build,
 and production/development browser tests for pull requests and pushes to `main`.
 Configure branch protection to require the `validate` check before merging.
 Browser failure reports are retained as workflow artifacts.
