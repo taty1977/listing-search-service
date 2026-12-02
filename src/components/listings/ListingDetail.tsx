@@ -8,7 +8,7 @@ import { StatusBadge } from './StatusBadge';
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 rounded-md bg-filled-input-bg p-3">
-      <dt className="text-12 font-medium uppercase tracking-wide text-text-muted">{label}</dt>
+      <dt className="text-12 font-medium uppercase tracking-wide text-text-secondary">{label}</dt>
       <dd className="text-15 font-semibold text-text-primary">{value}</dd>
     </div>
   );
@@ -90,7 +90,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
             href={mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary-500 px-4 text-15 font-semibold text-text-inverse hover:bg-primary-600"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-primary-600 px-4 text-15 font-semibold text-text-inverse hover:bg-primary-700"
           >
             <MapPinIcon className="h-5 w-5" aria-hidden />
             View on map

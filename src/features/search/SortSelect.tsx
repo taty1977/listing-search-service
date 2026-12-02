@@ -10,7 +10,7 @@ export function SortSelect() {
   const { sort } = useAppSelector(selectFilters);
   return (
     <div className="flex items-center gap-2">
-      <label htmlFor="sort" className="whitespace-nowrap text-13 text-text-muted">
+      <label htmlFor="sort" className="whitespace-nowrap text-13 text-text-secondary">
         Sort by
       </label>
       <Select

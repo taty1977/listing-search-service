@@ -62,8 +62,9 @@ and production/development browser tests for pull requests and pushes to `main`.
 Configure branch protection to require the `validate` check before merging.
 Browser failure reports are retained as workflow artifacts.
 
-The browser suite also verifies direct entry to a detail route and live color/shadow
-variable overrides on real components. Development runs catch prerender warnings
+The browser suite also runs axe-core WCAG A/AA checks on the search and listing-detail
+pages, verifies direct entry to a detail route, and checks live color/shadow variable
+overrides on real components. Development runs catch prerender warnings
 that may not appear in production. Run the two browser commands sequentially:
 both use port 3100. Development tests use `.next-e2e` to avoid locking the normal
 dev server's `.next` directory. Failures retain traces and screenshots;
